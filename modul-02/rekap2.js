@@ -6,6 +6,8 @@ const kehadiran = [
   { nama: "Andi", hari: "Selasa", shift: "Pagi", jamMasuk: 8, jamKeluar: 18 },
   { nama: "Citra", hari: "Selasa", shift: "Sore", jamMasuk: 13, jamKeluar: 21 },
   { nama: "Eka", hari: "Selasa", shift: "Malam", jamMasuk: 21, jamKeluar: 6 },
+  { nama: "Budi", hari: "Rabu", shift: "Pagi", jamMasuk: 8, jamKeluar: 16 },
+  { nama: "Dodi", hari: "Rabu", shift: "Malam", jamMasuk: 21, jamKeluar: 5 },
 ];
 
 function hitungDurasi(jamMasuk, jamKeluar) {
@@ -50,3 +52,16 @@ const totalPerShift = lengkap.reduce((hasil, k) => {
 }, {});
 console.log(totalPerShift);
 console.log(Object.entries(totalPerShift));
+
+function totalJamKaryawan(data, nama) {
+  return data
+    .filter((k) => k.nama === nama)
+    .reduce((total, k) => total + k.durasi, 0);
+}
+console.log(totalJamKaryawan(lengkap, "Andi"));
+const laporanMalam = lengkap
+  .filter((k) => k.shift === "Malam")
+  .map(formatBaris);
+console.log(laporanMalam);
+const zahra = lengkap.find((k) => k.nama === "Zahra");
+console.log(zahra);
