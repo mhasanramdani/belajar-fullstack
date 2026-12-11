@@ -23,6 +23,7 @@ async function main() {
     ambilData("absensi", 300),
     ambilData("jadwal", 100),
     ambilData("karyawan", 200),
+    ambilData("gaji", 150),
   ]);
   console.log(hasil);
 
@@ -39,3 +40,16 @@ async function main() {
 }
 
 main();
+function tunggu(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function hitung() {
+  console.log("Satu");
+  await tunggu(500);
+  console.log("Dua");
+  await tunggu(500);
+  console.log("Tiga");
+}
+
+hitung();
